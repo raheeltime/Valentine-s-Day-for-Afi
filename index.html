@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Afi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 50px 20px;
+  transition: opacity 0.8s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+h1 { font-size: 28px; }
+h2 { font-weight: normal; }
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: white;
+  color: #ff4d6d;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+  transition: transform 0.2s ease;
+}
+
+#yesBtn:hover {
+  transform: scale(1.05);
+}
+
+#noBtn {
+  background: #333;
+  color: white;
+}
+
+/* Glow animation */
+@keyframes softGlow {
+  0% { text-shadow: 0 0 5px rgba(255, 77, 109, 0.4); }
+  50% { text-shadow: 0 0 20px rgba(255, 77, 109, 0.9); }
+  100% { text-shadow: 0 0 5px rgba(255, 77, 109, 0.4); }
+}
+
+.glow {
+  animation: softGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- QUESTION -->
+<section id="question">
+  <h1 id="afiName" class="glow">Afi…</h1>
+  <h1>Will you be my Valentine? ❤️</h1>
+
+  <div>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙄</button>
+  </div>
+
+  <p id="wrongText"></p>
+</section>
+
+<!-- CELEBRATION -->
+<section id="celebrate" class="hidden">
+  <h1>YAY I LOVE YOUUU MWAHHH 💕</h1>
+  <h2>Wait a second…</h2>
+  <h2 id="countdown">3</h2>
+</section>
+
+<!-- STORY -->
+<section id="story" class="hidden">
+  <h1>From Raheel to Afi 💌</h1>
+
+  <h2>I don’t know when exactly it happened…</h2>
+  <h2>But somewhere between our random talks, silly jokes, and quiet moments…</h2>
+  <h2>You became my favorite person.</h2>
+  <h2>You make ordinary days feel special.</h2>
+  <h2>And honestly?</h2>
+  <h1>I just feel lucky to have you.</h1>
+  <h2>Scroll a little more…</h2>
+</section>
+
+<!-- FOREVER -->
+<section id="forever" class="hidden">
+  <h1 class="glow">Afi ❤️</h1>
+  <h2>I don’t want just one Valentine’s Day.</h2>
+  <h2>I want every silly, cute, random moment with you.</h2>
+  <h1>Be my Valentine.</h1>
+  <h1>Not just today.</h1>
+  <h1 class="glow">But forever.</h1>
+  <p>Take a screenshot. This is our moment 📸</p>
+</section>
+
+<!-- CREDITS -->
+<section id="credits" class="hidden">
+  <h1>Made with love ❤️</h1>
+  <h2>By your Niramish 😌</h2>
+</section>
+
+<script>
+// No button logic
+let noSize = 18;
+const noBtn = document.getElementById("noBtn");
+const wrongText = document.getElementById("wrongText");
+
+noBtn.addEventListener("click", () => {
+  wrongText.innerText = "Wrong answer 😌 Try again.";
+  noSize -= 3;
+  if (noSize < 8) noSize = 8;
+  noBtn.style.fontSize = noSize + "px";
+
+  if (noSize <= 10) {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+});
+
+// Hearts & countdown
+document.getElementById("yesBtn").addEventListener("click", () => {
+
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("celebrate").classList.remove("hidden");
+
+  // Play music if file exists
+  const music = document.getElementById("bgMusic");
+  if (music) music.play();
+
+  // Floating hearts
+  setInterval(createHeart, 300);
+
+  // Countdown 3..2..1
+  let count = 3;
+  const countdownEl = document.getElementById("countdown");
+  const timer = setInterval(() => {
+    count--;
+    countdownEl.innerText = count;
+
+    if (count === 0) {
+      clearInterval(timer);
+      document.getElementById("celebrate").classList.add("hidden");
+      document.getElementById("story").classList.remove("hidden");
+      document.getElementById("forever").classList.remove("hidden");
+
+      // Show credits after 2 seconds of scrolling
+      const foreverSection = document.getElementById("forever");
+      foreverSection.addEventListener("mouseenter", () => {
+        setTimeout(() => {
+          document.getElementById("credits").classList.remove("hidden");
+        }, 2000);
+      }, { once: true });
+    }
+  }, 1000);
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+// Easter egg 1: tap Afi’s name
+const afiName = document.getElementById("afiName");
+afiName.addEventListener("click", () => {
+  const surprise = document.createElement("div");
+  surprise.innerHTML = "You tapped your name… which means you secretly love me 😌❤️";
+  surprise.style.position = "fixed";
+  surprise.style.top = "40%";
+  surprise.style.left = "50%";
+  surprise.style.transform = "translate(-50%, -50%)";
+  surprise.style.background = "white";
+  surprise.style.color = "#ff4d6d";
+  surprise.style.padding = "20px 30px";
+  surprise.style.borderRadius = "20px";
+  surprise.style.boxShadow = "0 10px 25px rgba(0,0,0,0.2)";
+  surprise.style.zIndex = "9999";
+  surprise.style.fontWeight = "bold";
+  surprise.style.textAlign = "center";
+  document.body.appendChild(surprise);
+  setTimeout(() => { surprise.remove(); }, 3000);
+});
+
+// Easter egg 2: tap 5 hearts
+let heartTaps = 0;
+document.body.addEventListener("click", (e) => {
+  if (e.target.classList.contains("heart")) {
+    heartTaps++;
+    if (heartTaps === 5) {
+      const secret = document.createElement("div");
+      secret.innerHTML = "🌸 Surprise! You found my secret garden 🌸";
+      secret.style.position = "fixed";
+      secret.style.top = "50%";
+      secret.style.left = "50%";
+      secret.style.transform = "translate(-50%, -50%)";
+      secret.style.background = "white";
+      secret.style.color = "#ff4d6d";
+      secret.style.padding = "25px 35px";
+      secret.style.borderRadius = "25px";
+      secret.style.boxShadow = "0 10px 30px rgba(0,0,0,0.25)";
+      secret.style.zIndex = "9999";
+      secret.style.fontWeight = "bold";
+      secret.style.textAlign = "center";
+      document.body.appendChild(secret);
+      setTimeout(() => { secret.remove(); }, 4000);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
